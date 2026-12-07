@@ -1,134 +1,194 @@
-# 🏋️ IronPulse Gym Pro v2.0 — Commercial Gym Management Desktop & LAN Suite
+<div align="center">
 
-> **نظام إدارة الأندية الرياضية الاحترافي (ديسك توب + شبكة داخلية LAN)**  
-> A commercial-grade, white-label Desktop & Local Network Gym Management System built with **Electron, React 19, TypeScript, Tailwind CSS v4, Express, and embedded SQLite** — **zero MySQL, zero AppServ, zero external database setup required.**
+<img src="./public/assets/gym-logo.png" alt="IronPulse Gym Pro Logo" width="110" height="110" />
 
----
+# IronPulse Gym Pro
 
-## ✨ Key Features | أبرز المميزات
+### Commercial-Grade Desktop & Local-Network Gym Management Suite
 
-### 1. 📊 Executive Dashboard (لوحة التحكم الذكية)
-- Live KPIs: Active Members, Expiring Soon (7-day alert), Today's Check-Ins, Daily Revenue, Monthly Net Profit, and Pending Installment Balances.
-- Interactive 14-day **Revenue vs Expenses** area chart & **Revenue by Department** analytics.
-- Expiring Memberships alert list with **1-Click WhatsApp Renewal Reminders**.
-- Live Check-In activity feed and Store Low-Stock alerts.
+[![Version](https://img.shields.io/badge/version-2.0.0-10B981?style=for-the-badge)](https://github.com/Mohamad-shosha/ironpulse-gym-pro/releases)
+[![Electron](https://img.shields.io/badge/Electron-34-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-Embedded-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](./LICENSE)
 
-### 2. 🔫 Smart Barcode Check-In Gate (بوابة الدخول بالباركود)
-- Plug-and-play support for **any USB or Bluetooth Barcode Scanner** (HID keyboard mode — including Bodecoder scanners).
-- Instant validation with synthesized **Web Audio feedback** (Allowed chime, Warning double-beep for expiring/debt, Denied buzz for frozen/expired).
-- Works for **both Members and Staff** (scanning a staff barcode automatically clocks them In/Out!).
+<br />
 
-### 3. 👥 Complete Member 360° CRM (المشتركين والاشتراكات)
-- Auto-generated Member Barcode IDs + **Printable PVC Barcode Membership Cards**.
-- Subscription **Renewal, Upgrade, Partial Installment Payments**, and **Freeze/Hold** (automatically extends the subscription end date!).
-- Built-in tracking for **Guest Invitations (الدعوات)**, **InBody credits**, and **Steam/Spa credits**.
-- **Printable 80mm Thermal Receipts** & **1-Click Excel (CSV UTF-8)** export.
+<img src="./public/assets/gym-hero.png" alt="IronPulse Gym Pro Banner" width="100%" />
 
-### 4. 💪 Personal Training (PT), Group Classes & Day Passes
-- **PT Packages**: Session tracking with progress bars and **automatic Coach Commission** calculations.
-- **Group Classes**: Weekly timetable (CrossFit, Zumba, Boxing, etc.), member/guest enrollments, and 1-click session deduction.
-- **Walk-In Day Passes**: Lightning-fast single-day tickets (Gym pass, Ladies pass, InBody, Sauna/Steam) with instant receipts.
+**A self-contained, white-label fitness club management platform built for commercial resale and multi-device gym reception desks.**  
+*Zero MySQL. Zero AppServ. Zero cloud lock-in. Installs in 2 minutes on any Windows PC.*
 
-### 5. 🧬 InBody & Printable Nutrition Plan Builder
-- Track Weight, Height, auto-calculated BMI, Body Fat %, Muscle Mass, Water %, and Tape Measurements (Chest, Waist, Arms).
-- Build full meal plans (Breakfast, Snacks, Lunch, Pre/Post Workout, Dinner, Forbidden Foods) and print clean A4 nutrition sheets.
-
-### 6. 🛒 Supplements Store & Cafe POS (نقطة بيع الكافيه والمكملات)
-- Barcode scan-to-cart checkout, category filtering, discounts, Cash/Visa/InstaPay/Vodafone Cash payment methods.
-- Automatic stock deduction, low-stock alerts, cost-vs-sell **net profit tracking**, and instant thermal invoices.
-
-### 7. 💰 Shifts, Cash Drawer Reconciliation & Staff Payroll
-- **Shift Management**: Open shift with opening cash float, automatic tracking of Cash/Visa/Wallet inflows & expenses, Close shift with **counted vs expected cash variance report**.
-- **Staff & Payroll**: Attendance clock-in/out, cash advances, bonuses, deductions, PT commissions, and automatic Net Monthly Payroll calculation.
-- **Equipment Tracker**: Asset valuation and preventive maintenance schedule.
-
-### 8. 🏷️ White-Label Ready for Commercial Resale (جاهز للبيع والتركيب لأي جيم)
-- Rebrand **Gym Name (AR/EN), Address, Phone, Currency (EGP/SAR/AED/USD), Receipt Footer, and WhatsApp Country Code** directly inside Settings in 30 seconds.
-- **Bilingual Arabic (RTL) + English (LTR)** + **Obsidian Dark Mode & Studio Light Mode**.
-- **1-Click SQLite `.db` Backup & Restore** + **Role-Based Access Control (Admin, Manager, Receptionist, Coach)**.
+</div>
 
 ---
 
-## 🏗️ Clean Architecture
+## Overview
+
+**IronPulse Gym Pro** is a modern, full-stack desktop and LAN management suite engineered to replace legacy fitness-club software with a fast, offline-first architecture and a refined dual-theme interface (**Obsidian Dark Mode** & **Studio Light Mode**) supporting full **English (LTR)** and **Arabic (RTL)** localization.
+
+An embedded Express REST API and portable SQLite database (`sql.js`) run directly inside the Electron main process—allowing both single-machine desktop deployment and simultaneous multi-station access over a club's local Wi-Fi network (reception desks, sales workstations, and coach tablets).
+
+---
+
+## Core Capabilities
+
+| Module | Key Functionality |
+| :--- | :--- |
+| **Executive Dashboard** | Live KPIs (Active Members, 7-Day Expiring Alerts, Daily Check-Ins, Daily Revenue, Monthly Net Profit, Pending Balances), interactive 14-day Revenue vs. Expense charts, department breakdown, low-stock alerts, and 1-click WhatsApp renewal reminders. |
+| **Barcode Check-In Gate** | Plug-and-play support for USB/Bluetooth HID barcode scanners (laser & optical), synthesized Web Audio feedback (Allowed / Warning / Denied), automatic expiry & freeze validation, and unified Staff Clock-In/Out scanning. |
+| **360° Member CRM** | Full member lifecycle management: auto-generated member codes, renewals, upgrades, partial installment tracking, subscription freeze/hold with automatic end-date extension, guest invitations, InBody/Steam credits, printable **ISO Code-39 PVC ID cards**, and UTF-8 Excel CSV exports. |
+| **Plans & Day Passes** | Flexible tier builder (duration, session limits, freeze allowance, VIP perks) and rapid walk-in ticketing for single-day passes, standalone InBody scans, and Sauna/Steam sessions. |
+| **Classes & Personal Training** | Weekly group-class schedules, capacity tracking, member/guest enrollments, PT session progress bars, and automated **Coach Commission** calculation. |
+| **InBody & Nutrition Builder** | Body composition tracking (Weight, Height, auto-BMI, Body Fat %, Muscle Mass, Water %, tape measurements) paired with a customizable, printable A4 meal & nutrition plan sheet. |
+| **Supplements & Cafe POS** | Barcode scan-to-cart checkout, category filtering, discounts, Cash / Visa / InstaPay / Wallet payment tracking, automatic stock deduction, cost-vs-sell net profit reporting, and **80mm thermal receipts**. |
+| **Finance, Shifts & Payroll** | Open/close cash-drawer shifts with expected-vs-counted cash variance reconciliation, categorized Income/Expense/Refund ledger, staff attendance, advances/bonuses/deductions, and automatic monthly net payroll. |
+| **Equipment & Assets** | Machine inventory valuation, condition tracking, and preventive service scheduling. |
+| **White-Label & Backups** | 30-second club rebranding (Club Name AR/EN, Custom Logo Upload, Phone, Address, Currency, Receipt Footer), RBAC user management (`admin`, `manager`, `receptionist`, `coach`), 1-click `.db` SQLite backup/restore, and 1-click Demo Reset for fresh client deployments. |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Desktop["Electron Native Desktop Shell"]
+        UI["React 19 + TypeScript + Tailwind v4 SPA"]
+        MAIN["Electron Main Process (Single-Instance Lock & Port Fallback)"]
+    end
+
+    subgraph EmbeddedServer["Embedded Local & LAN Backend (Express :4545)"]
+        AUTH["JWT Auth & RBAC Middleware"]
+        API["14 Modular Domain REST Routers"]
+        DB["Embedded SQLite Engine (18 Normalized Tables)"]
+    end
+
+    LAN["Secondary Reception PCs / Coach Tablets (Wi-Fi LAN)"]
+    HW["USB/BT Barcode Scanner & 80mm Thermal Printer"]
+
+    UI <--> API
+    LAN <--> API
+    HW <--> UI
+    MAIN --> EmbeddedServer
+    API --> AUTH --> DB
+```
+
+### Project Structure
 
 ```text
 ironpulse-gym/
-├── electron/                 # Native Windows Desktop wrapper (auto-starts embedded API + SQLite)
-│   ├── main.cjs
-│   └── preload.cjs
-├── server/                   # Express REST API + Embedded SQLite (sql.js, zero C++ build deps)
-│   ├── index.js
+├── electron/
+│   ├── main.cjs                # Electron main process, single-instance lock, embedded backend boot
+│   └── preload.cjs             # Isolated contextBridge preload
+├── server/
+│   ├── index.js                # Express REST API & LAN static server with auto port fallback
 │   ├── db/
-│   │   ├── database.js       # Atomic disk persistence + shift auto-reconciliation
-│   │   ├── schema.sql        # 18 normalized, indexed relational tables
-│   │   └── seed.js           # Default admin + realistic demo gym data
-│   ├── middleware/auth.js    # JWT authentication & RBAC guards
-│   └── routes/               # 14 modular domain API routers
-├── src/                      # React 19 + TypeScript + Tailwind CSS v4 SPA
-│   ├── context/              # Auth, Theme, i18n, White-Label Settings, Toasts
-│   ├── i18n/                 # Complete AR/EN dictionary
-│   ├── services/             # Typed API client, Web Audio feedback, Thermal/Card Printer
-│   ├── components/           # Luxury Obsidian Glass UI primitives & App Shell
-│   └── pages/                # 14 full-featured operational modules
+│   │   ├── database.js         # SQLite wrapper (atomic writes, shift reconciliation, status sync)
+│   │   ├── schema.sql          # 18 normalized, indexed relational tables
+│   │   └── seed.js             # First-run commercial demo data seeder
+│   ├── middleware/
+│   │   └── auth.js             # JWT token verification & role-based access guards
+│   └── routes/                 # 14 domain routers (auth, dashboard, members, plans, checkin,
+│                               # daypasses, classes, pt, inbody, pos, staff, finance, equipment, settings)
+├── src/
+│   ├── context/                # Auth, Theme (Dark/Light), Language (AR/EN), Settings & Toast state
+│   ├── i18n/                   # Complete bilingual RTL/LTR dictionary
+│   ├── services/               # Typed HTTP client, Web Audio synthesizer, ISO Code-39 & thermal printer
+│   ├── components/             # App shell, Sidebar/Topbar, Modal, StatCard, StatusBadge
+│   └── pages/                  # 14 full-featured operational views
 ├── scripts/
-│   ├── start-gym.bat         # 1-click Windows desktop launcher
-│   └── build-installer.bat   # 1-click commercial .exe installer builder
-└── public/assets/            # Offline-ready bespoke luxury gym visual assets
+│   ├── launch-electron.cjs     # Clean GUI launcher (strips IDE NODE env flags)
+│   ├── launch-silent.vbs       # Silent Windows shortcut launcher (no console window)
+│   ├── start-gym.bat           # 1-click desktop start script
+│   ├── build-installer.bat     # 1-click Windows .exe installer builder
+│   └── create-desktop-shortcut.bat
+└── public/assets/              # Offline-ready branding assets & Windows .ico icon
 ```
 
 ---
 
-## 🚀 Quick Start (Development & Local Run)
+## Hardware Compatibility
+
+| Peripheral | Support Level | Notes |
+| :--- | :--- | :--- |
+| **USB / Bluetooth Barcode Scanners** | Plug & Play (HID) | Works out of the box with any scanner in standard keyboard-emulation mode (e.g., Bodecoder, Honeywell, Zebra). Printed member cards use genuine **ISO/IEC 16388 Code-39** SVG barcodes. |
+| **80mm Thermal Receipt Printers** | Native Windows Print | Pre-formatted `@page { size: 80mm auto; }` receipts for memberships, day passes, and POS invoices. |
+| **A4 / PVC Card Printers** | Native Windows Print | Dedicated print templates for Member Barcode ID Cards and InBody Nutrition Plans. |
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- **Node.js 20+** (Download from [nodejs.org](https://nodejs.org))
+- **Node.js 20+** and **npm 10+**
 
-### 1. Install Dependencies
+### 1. Clone & Install
 ```bash
+git clone https://github.com/Mohamad-shosha/ironpulse-gym-pro.git
+cd ironpulse-gym-pro
 npm install
 ```
 
-### 2. Run in Desktop Mode (Electron + Embedded Backend)
+### 2. Run as Desktop Application
 ```bash
 npm run start:desktop
 ```
-Or in hot-reload development mode:
+For hot-reload development (API + Vite + Electron):
 ```bash
 npm run dev:electron
 ```
 
-### 3. Run in Browser / Local LAN Server Mode
+### 3. Run in Local Network (LAN Server) Mode
 ```bash
 npm run build
 npm start
 ```
-Then open `http://127.0.0.1:4545` (or `http://<YOUR-PC-LAN-IP>:4545` from any tablet or second reception PC on the same gym Wi-Fi!).
+Open `http://127.0.0.1:4545` locally, or open `http://<HOST-LAN-IP>:4545` from any device on the same Wi-Fi network (LAN IPs are displayed inside **Settings**).
 
 ### Default Demo Accounts
-| Role | Username | Password |
-| :--- | :--- | :--- |
-| **Admin (Owner)** | `admin` | `admin123` |
-| **Receptionist** | `reception` | `123456` |
-| **Coach** | `coach` | `123456` |
+
+| Role | Username | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin` | `admin123` | Full system access, RBAC, branding, backup/restore, demo reset |
+| **Receptionist** | `reception` | `123456` | Check-in, members, day passes, POS, shifts |
+| **Coach** | `coach` | `123456` | Check-in, PT packages, classes, InBody & nutrition |
 
 ---
 
-## 📦 How to Package & Sell to Any Gym (طريقة التجهيز والبيع لأي جيم)
+## Commercial Packaging & Client Deployment
 
-1. Run the Windows installer build command (or double-click `scripts/build-installer.bat`):
-   ```bash
-   npm run build:win
-   ```
-2. Inside the `release/` folder, you will get:
-   - **`IronPulse Gym Pro Setup 2.0.0.exe`** — Professional Windows Next-Next-Finish installer with Desktop & Start Menu shortcuts.
-   - **`IronPulse Gym Pro 2.0.0.exe`** — Portable single-file `.exe` (runs straight off a USB flash drive!).
-3. **At the client's gym (takes 2 minutes!)**:
-   - Install the `.exe` on the reception Windows PC (no Node.js, no MySQL, no AppServ needed!).
-   - Plug in their USB/Bluetooth barcode scanner and 80mm thermal printer.
-   - Log in as `admin`, go to **Settings**, enter the client's **Gym Name, Phone, Address, Currency**, and change the admin password.
-   - Done! Their gym database is automatically stored locally and can be backed up in 1 click anytime.
+Build production Windows deliverables (`.exe` Setup Installer + Portable `.exe`) with a single command:
+
+```bash
+npm run build:win
+```
+
+Outputs are generated inside `release/`:
+- **`IronPulse Gym Pro Setup 2.0.0.exe`** — Standard Windows NSIS installer with custom icon, Desktop Shortcut, and Start Menu entry.
+- **`IronPulse Gym Pro 2.0.0.exe`** — Standalone portable executable.
+
+### Deploying to a New Gym (2-Minute Setup)
+1. Run `IronPulse Gym Pro Setup 2.0.0.exe` on the club's reception Windows PC (no Node.js, MySQL, or external runtime required).
+2. Launch **IronPulse Gym Pro** from the Desktop icon and sign in as `admin` / `admin123`.
+3. Open **Settings**:
+   - Enter the client's **Gym Name, Logo, Phone, Address, Currency, and Receipt Footer**.
+   - Click **Reset Demo Data (Fresh Gym)** to wipe sample records permanently.
+   - Create staff accounts and update the admin password.
+4. Connect the club's barcode scanner and thermal printer—the database persists automatically at `%APPDATA%\IronPulse Gym Pro\gym-data\gym.db` and supports 1-click `.db` backups anytime.
 
 ---
 
-## 📄 License
-MIT License — free to customize, brand, and deploy commercially.
+## Tech Stack
+
+- **Desktop Runtime:** Electron 34 + Electron Builder
+- **Frontend:** React 19, TypeScript 5.7, Vite 6, Tailwind CSS v4, Recharts, Lucide Icons
+- **Backend:** Node.js, Express 4, JWT (`jsonwebtoken`), `bcryptjs`, `multer`
+- **Database:** Embedded SQLite via `sql.js` (zero C++ native build toolchain required)
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE). Free for personal, portfolio, and commercial white-label deployment.
