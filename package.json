@@ -1,0 +1,88 @@
+{
+  "name": "ironpulse-gym-pro",
+  "productName": "IronPulse Gym Pro",
+  "version": "2.0.0",
+  "description": "Commercial-Grade Desktop & LAN Gym Management System with Barcode Check-In, Memberships, PT, Classes, InBody & Nutrition, POS Store, Payroll & Shift Treasury",
+  "author": "IronPulse Systems",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev:server": "node server/index.js",
+    "dev:client": "vite",
+    "dev": "concurrently -k -n API,UI -c emerald,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:electron": "concurrently -k -n API,UI,APP -c emerald,cyan,yellow \"npm run dev:server\" \"npm run dev:client\" \"wait-on http://127.0.0.1:5173 http://127.0.0.1:4545/api/health && node scripts/launch-electron.cjs --dev\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "start:desktop": "npm run build && node scripts/launch-electron.cjs",
+    "desktop": "node scripts/launch-electron.cjs",
+    "build:win": "npm run build && electron-builder --win --x64",
+    "build:portable": "npm run build && electron-builder --win portable --x64",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "clsx": "^2.1.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.475.0",
+    "multer": "^1.4.5-lts.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1",
+    "sql.js": "^1.12.0",
+    "tailwind-merge": "^3.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.ironpulse.gympro",
+    "productName": "IronPulse Gym Pro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.cjs"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "public/assets/gym-logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IronPulse Gym Pro"
+    }
+  }
+}
