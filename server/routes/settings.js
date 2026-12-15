@@ -2,6 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import os from 'os';
 import { all, run, exportDatabaseBuffer, reloadDatabaseFromBuffer } from '../db/database.js';
+import { importLegacyGymSql } from '../db/legacyImporter.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -62,6 +63,22 @@ router.post('/restore', requireAuth, requireRole('admin'), upload.single('databa
     res.json({ success: true, message: 'Database restored successfully' });
   } catch (err) {
     res.status(400).json({ error: err.message || 'Invalid database file' });
+  }
+});
+
+// Import Legacy MySQL gym.sql Dump (migrates plans, staff, members + barcodes, PT, day passes, finance, attendance)
+router.post('/import-legacy-sql', requireAuth, requireRole('admin'), upload.single('sqlfile'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'SQL backup file (.sql) is required' });
+  try {
+    const sqlText = req.file.buffer.toString('utf-8');
+    const summary = importLegacyGymSql(sqlText, { replaceExisting: true });
+    res.json({
+      success: true,
+      summary,
+      message: `تم استيراد ${summary.members} مشترك و ${summary.plans} باقة و ${summary.transactions} حركة مالية بنجاح!`,
+    });
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Failed to parse legacy SQL file' });
   }
 });
 

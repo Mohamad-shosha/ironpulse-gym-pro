@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Settings, Download, Upload, Shield, Wifi, Save, UserPlus, Trash2, RotateCcw, Image as ImageIcon } from 'lucide-react';
+import { Settings, Download, Upload, Shield, Wifi, Save, UserPlus, Trash2, RotateCcw, Image as ImageIcon, Database } from 'lucide-react';
 import { api } from '../services/api';
 import { useApp } from '../context/AppContext';
 import { PageHeader } from '../components/UI';
@@ -56,6 +56,40 @@ export const SettingsPage: React.FC = () => {
       setTimeout(() => window.location.reload(), 1200);
     } catch (err: any) {
       toast(err.message, 'error');
+    }
+  };
+
+  const [importingSql, setImportingSql] = useState(false);
+
+  const handleImportLegacySql = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const msg =
+      lang === 'ar'
+        ? `هل تريد استيراد داتابيز السيستم القديم (${file.name}) واستبدال البيانات التجريبية بكل المشتركين والباركودات والباقات والموظفين والحسابات؟`
+        : `Import legacy MySQL backup (${file.name}) and replace current data with all members, barcodes, plans, staff, and transactions?`;
+    if (!confirm(msg)) {
+      e.target.value = '';
+      return;
+    }
+    const fd = new FormData();
+    fd.append('sqlfile', file);
+    setImportingSql(true);
+    try {
+      const res = await api.post('/api/settings/import-legacy-sql', fd);
+      const s = res.summary;
+      toast(
+        lang === 'ar'
+          ? `تم الاستيراد بنجاح! ${s.members} مشترك • ${s.plans} باقة • ${s.staff} موظف • ${s.transactions} قيد مالي`
+          : `Imported! ${s.members} members • ${s.plans} plans • ${s.staff} staff • ${s.transactions} transactions`,
+        'success'
+      );
+      setTimeout(() => window.location.reload(), 1600);
+    } catch (err: any) {
+      toast(err.message, 'error');
+    } finally {
+      setImportingSql(false);
+      e.target.value = '';
     }
   };
 
@@ -177,6 +211,15 @@ export const SettingsPage: React.FC = () => {
             </a>
             {user?.role === 'admin' && (
               <>
+                <label className="w-full py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+                  <Database className="w-4 h-4" />
+                  <span>
+                    {importingSql
+                      ? (lang === 'ar' ? 'جاري استيراد ملف .sql القديم...' : 'Importing legacy .sql...')
+                      : (lang === 'ar' ? 'استيراد داتابيز السيستم القديم (gym.sql)' : 'Import Legacy MySQL Backup (.sql)')}
+                  </span>
+                  <input type="file" accept=".sql" disabled={importingSql} className="hidden" onChange={handleImportLegacySql} />
+                </label>
                 <label className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
                   <Upload className="w-4 h-4 text-amber-400" />
                   <span>{lang === 'ar' ? 'استعادة نسخة احتياطية (.db)' : 'Restore from Backup (.db)'}</span>
